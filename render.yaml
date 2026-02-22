@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: black-trade
+    env: node
+    plan: free
+    buildCommand: npm install && npm run init-db && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000
+      - key: DATABASE_PATH
+        value: /var/data/database.sqlite
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_EMAILS
+        value: alexzfedernant@gmail.com
+      - key: CLIENT_BASE_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+    disks:
+      - name: black-trade-data
+        mountPath: /var/data
+        sizeGB: 1

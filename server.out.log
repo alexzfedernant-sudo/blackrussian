@@ -1,0 +1,4 @@
+Server started on http://localhost:3000
+[SSE] admin connected, admins= 1
+[SSE] user 15 connected, clients=1
+[SSE] user 15 disconnected
